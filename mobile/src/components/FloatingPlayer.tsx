@@ -4,6 +4,7 @@ import {
   Platform, Pressable,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { Ionicons } from '@expo/vector-icons';
 import colors from '../theme/colors';
 import { usePlayer } from '../hooks/usePlayer';
 
@@ -64,15 +65,18 @@ export default function FloatingPlayer() {
         {/* Controls */}
         <View style={styles.controls}>
           <TouchableOpacity onPress={skipPrev} style={styles.ctrlBtn} hitSlop={8}>
-            <Text style={styles.ctrlIcon}>⏮</Text>
+            <Ionicons name="play-skip-back" size={18} color={colors.text2} />
           </TouchableOpacity>
           <TouchableOpacity onPress={togglePlay} style={styles.playBtn} hitSlop={4}>
-            <Text style={styles.playBtnIcon}>
-              {isLoading ? '…' : isPlaying ? '⏸' : '▶'}
-            </Text>
+            <Ionicons
+              name={isLoading ? 'ellipsis-horizontal' : isPlaying ? 'pause' : 'play'}
+              size={20}
+              color="#000"
+              style={isPlaying ? undefined : { marginLeft: 2 }}
+            />
           </TouchableOpacity>
           <TouchableOpacity onPress={skipNext} style={styles.ctrlBtn} hitSlop={8}>
-            <Text style={styles.ctrlIcon}>⏭</Text>
+            <Ionicons name="play-skip-forward" size={18} color={colors.text2} />
           </TouchableOpacity>
         </View>
       </Pressable>
@@ -126,7 +130,6 @@ const styles = StyleSheet.create({
 
   controls: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   ctrlBtn:  { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
-  ctrlIcon: { fontSize: 14, color: colors.text2 },
 
   playBtn: {
     width: 40, height: 40, borderRadius: 20,
@@ -134,5 +137,4 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
     shadowColor: colors.accent, shadowOpacity: 0.5, shadowRadius: 8, elevation: 4,
   },
-  playBtnIcon: { color: '#000', fontSize: 16, marginLeft: 1 },
 });
