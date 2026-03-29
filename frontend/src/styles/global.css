@@ -1,0 +1,108 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette */
+  --bg-base:       #0a0a0f;
+  --bg-elevated:   #12121a;
+  --bg-card:       #1a1a26;
+  --bg-card-hover: #22223a;
+  --bg-glass:      rgba(26, 26, 38, 0.75);
+  --bg-glass-light:rgba(255,255,255,0.04);
+
+  --accent:        #1db954;
+  --accent-hover:  #1ed760;
+  --accent-dim:    rgba(29,185,84,0.18);
+  --accent-glow:   0 0 24px rgba(29,185,84,0.35);
+
+  --purple:        #a855f7;
+  --blue:          #3b82f6;
+  --red:           #ef4444;
+  --orange:        #f97316;
+
+  --text-1:   #ffffff;
+  --text-2:   #c4c4d4;
+  --text-3:   #7e7e96;
+  --text-4:   #3f3f55;
+
+  --border:       rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.14);
+
+  --r-sm:  6px;
+  --r-md:  10px;
+  --r-lg:  16px;
+  --r-xl:  24px;
+  --r-full:9999px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.6);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.8);
+  --shadow-accent: 0 4px 24px rgba(29,185,84,0.3);
+
+  --transition: 0.18s ease;
+  --transition-slow: 0.35s cubic-bezier(0.4,0,0.2,1);
+
+  --player-h: 80px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+#root { height: 100%; display: flex; flex-direction: column; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; color: inherit; font: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ── Utilities ── */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid var(--border);
+}
+
+.truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Spinners ── */
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--bg-card);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.btn-spinner {
+  display: inline-block;
+  width: 13px; height: 13px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Animations ── */
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes fadeIn  { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pulse   { 0%,100% { opacity:1; } 50% { opacity:.5; } }
+
+.animate-in  { animation: fadeIn 0.3s var(--transition-slow) both; }
+.slide-up    { animation: slideUp 0.4s var(--transition-slow) both; }

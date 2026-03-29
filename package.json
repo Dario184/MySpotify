@@ -1,0 +1,18 @@
+{
+  "name": "myspotify",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev":              "concurrently -n backend,frontend -c green,cyan \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "install:all":      "npm install --prefix backend && npm install --prefix frontend && npm install --prefix mobile",
+    "start:backend":    "npm start --prefix backend",
+    "start:frontend":   "npm run dev --prefix frontend",
+    "mobile:start":     "npm start --prefix mobile",
+    "mobile:ios":       "npm run ios --prefix mobile",
+    "mobile:android":   "npm run android --prefix mobile",
+    "mobile:prebuild":  "npm run prebuild --prefix mobile"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

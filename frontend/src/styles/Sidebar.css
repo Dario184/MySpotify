@@ -1,0 +1,214 @@
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-section { display: flex; flex-direction: column; gap: 10px; }
+
+.sidebar-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 2px;
+}
+
+.sidebar-section-header h3 {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+}
+
+.count-badge {
+  background: var(--bg-card);
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+}
+
+.sidebar-empty {
+  font-size: 13px;
+  color: var(--text-4);
+  text-align: center;
+  padding: 24px 0;
+}
+
+.sidebar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ── Items ── */
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  background: transparent;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  transition: all var(--transition);
+  cursor: default;
+}
+
+.sidebar-item:hover {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+.sidebar-item.playing {
+  background: var(--accent-dim);
+  border-color: rgba(29,185,84,0.3);
+}
+
+/* ── Download item ── */
+.download-item .item-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.item-status-icon { font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+
+.item-details { flex: 1; min-width: 0; }
+
+.item-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-meta {
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+.item-error {
+  font-size: 10px;
+  color: var(--red);
+  margin-top: 2px;
+}
+
+/* Progress */
+.progress-bar-wrap {
+  position: relative;
+  height: 3px;
+  background: var(--bg-base);
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: visible;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #4ade80);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  right: -2px; top: -2px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.progress-label {
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 700;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Item actions */
+.item-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+  align-items: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.sidebar-item:hover .item-actions { opacity: 1; }
+
+.icon-btn {
+  font-size: 13px;
+  padding: 5px 6px;
+  border-radius: var(--r-sm);
+  transition: background var(--transition);
+  color: var(--text-3);
+}
+
+.icon-btn:hover { background: var(--bg-card-hover); color: var(--text-1); }
+.icon-btn.danger:hover { background: rgba(239,68,68,0.15); color: var(--red); }
+.icon-btn.play { color: var(--accent); }
+.icon-btn.play:hover { background: var(--accent-dim); }
+
+/* Favorite item */
+.item-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-card);
+}
+
+.favorite-item .item-details {
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+}
+
+.favorite-item .item-details:hover .item-title { color: var(--accent); }
+
+/* Equalizer animation for playing track */
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.eq-bar {
+  width: 3px;
+  background: var(--accent);
+  border-radius: 1px;
+  animation: eq 0.8s ease infinite alternate;
+}
+
+.eq-bar:nth-child(1) { animation-delay: 0s;    animation-duration: 0.6s; }
+.eq-bar:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.8s; }
+.eq-bar:nth-child(3) { animation-delay: 0.3s;  animation-duration: 0.5s; }
+
+@keyframes eq {
+  from { height: 3px; }
+  to   { height: 14px; }
+}
