@@ -4,7 +4,8 @@
       "Bash(pip3 install:*)",
       "Bash(brew install:*)",
       "Bash(yt-dlp --version)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(docker compose:*)"
     ]
   }
 }

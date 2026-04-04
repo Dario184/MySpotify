@@ -87,7 +87,7 @@ export default function FloatingPlayer() {
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    left: 8, right: 8,
+    left: 16, right: 16,
     height: PLAYER_HEIGHT,
     backgroundColor: 'rgba(26,26,38,0.97)',
     borderRadius: 14,

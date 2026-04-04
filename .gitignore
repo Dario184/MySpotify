@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+mobile/node_modules/
+
+# Downloads & database
+backend/downloads/
+backend/myspotify.db
+backend/myspotify.db-shm
+backend/myspotify.db-wal
+
+# Expo / React Native
+mobile/dist/
+mobile/.expo/
+mobile/.expo-shared/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

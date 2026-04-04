@@ -6,6 +6,8 @@ import { Platform } from 'react-native';
 const LOCAL_IP = '192.168.1.x'; // <-- set your IP here
 
 function getBaseUrl(): string {
+  // Web build (Docker / browser): use relative URLs, nginx proxies to backend
+  if (Platform.OS === 'web') return '';
   if (__DEV__) {
     if (Platform.OS === 'android') return `http://10.0.2.2:3001`;
     return `http://localhost:3001`;

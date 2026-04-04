@@ -24,6 +24,7 @@ app.use((req, _res, next) => { req.io = io; next(); });
 
 // Routes
 app.use('/api/search', require('./routes/search'));
+app.use('/api/stream', require('./routes/stream'));
 app.use('/api/download', require('./routes/download'));
 app.use('/api/favorites', require('./routes/favorites'));
 app.use('/api/history', require('./routes/history'));

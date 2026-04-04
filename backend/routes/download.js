@@ -7,8 +7,8 @@ const { v4: uuidv4 } = require('uuid');
 const db = require('../db');
 
 const DOWNLOADS_DIR = path.join(__dirname, '..', 'downloads');
-const YT_DLP = '/opt/homebrew/bin/yt-dlp';
-const FFMPEG_DIR = '/opt/homebrew/bin';
+const YT_DLP = process.env.YT_DLP_PATH || '/opt/homebrew/bin/yt-dlp';
+const FFMPEG_DIR = process.env.FFMPEG_DIR || '/opt/homebrew/bin';
 
 // Start a download
 router.post('/', (req, res) => {

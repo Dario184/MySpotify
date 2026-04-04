@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import SearchBar from '../components/SearchBar';
+import AppLogo from '../components/AppLogo';
 import colors from '../theme/colors';
 import api, { VideoResult } from '../services/api';
 import { donateSearchShortcut } from '../services/siriService';
@@ -35,7 +36,7 @@ export default function SearchScreen() {
   return (
     <SafeAreaView style={styles.root}>
       <View style={styles.header}>
-        <Text style={styles.logo}>🎵 MySpotify</Text>
+        <AppLogo />
         <SearchBar onSearch={handleSearch} loading={loading} />
       </View>
 
@@ -111,7 +112,6 @@ const PADDING  = 16;
 const styles = StyleSheet.create({
   root:         { flex: 1, backgroundColor: colors.bgBase },
   header:       { padding: 16, paddingBottom: 8, gap: 12 },
-  logo:         { fontSize: 20, fontWeight: '800', color: colors.accent },
   center:       { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
   loadingText:  { color: colors.text3, fontSize: 14 },
   emptyIcon:    { fontSize: 64 },

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View, Text, FlatList, StyleSheet, TouchableOpacity,
-  Image, SafeAreaView, Alert,
+  Image, SafeAreaView, Alert, Platform,
 } from 'react-native';
 import io from 'socket.io-client';
 import colors from '../theme/colors';
@@ -39,15 +39,19 @@ export default function DownloadsScreen() {
   }, []);
 
   const handleDelete = async (id: string) => {
+    const doDelete = async () => {
+      await api.deleteDownload(id);
+      setDownloads(prev => prev.filter(d => d.id !== id));
+    };
+
+    if (Platform.OS === 'web') {
+      if (window.confirm('Vuoi eliminare il file e il record?')) await doDelete();
+      return;
+    }
+
     Alert.alert('Elimina', 'Vuoi eliminare il file e il record?', [
       { text: 'Annulla', style: 'cancel' },
-      {
-        text: 'Elimina', style: 'destructive',
-        onPress: async () => {
-          await api.deleteDownload(id);
-          setDownloads(prev => prev.filter(d => d.id !== id));
-        }
-      }
+      { text: 'Elimina', style: 'destructive', onPress: doDelete },
     ]);
   };
 

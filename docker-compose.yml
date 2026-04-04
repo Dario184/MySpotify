@@ -1,0 +1,74 @@
+name: myspotify
+
+services:
+  backend:
+    build: ./backend
+    # image: DOCKERHUB_USERNAME/myspotify-backend:latest  # uncomment after: docker push
+    ports:
+      - "3001:3001"
+    volumes:
+      - /DATA/AppData/myspotify/downloads:/app/downloads
+      - /DATA/AppData/myspotify/data:/app/data
+    environment:
+      PORT: 3001
+      YT_DLP_PATH: /usr/local/bin/yt-dlp
+      FFMPEG_DIR: /usr/bin
+      DB_PATH: /app/data/myspotify.db
+    restart: unless-stopped
+    x-casaos:
+      envs:
+        - container: PORT
+          description:
+            en_us: Backend listening port
+        - container: YT_DLP_PATH
+          description:
+            en_us: Path to yt-dlp binary inside the container
+        - container: FFMPEG_DIR
+          description:
+            en_us: Directory containing ffmpeg binaries
+      ports:
+        - container: "3001"
+          description:
+            en_us: Backend API port
+      volumes:
+        - container: /app/downloads
+          description:
+            en_us: Downloaded audio/video files
+        - container: /app/data
+          description:
+            en_us: SQLite database directory
+
+  frontend:
+    build: ./mobile
+    # image: DOCKERHUB_USERNAME/myspotify-frontend:latest  # uncomment after: docker push
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    x-casaos:
+      ports:
+        - container: "80"
+          description:
+            en_us: Web UI
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: frontend
+  author: Dario
+  category: Entertainment
+  developer: Dario
+  title:
+    en_us: MySpotify
+  tagline:
+    en_us: Your personal music streaming app
+  description:
+    en_us: >-
+      MySpotify lets you search YouTube, stream audio, and download
+      tracks as MP3 or MP4. It includes a React web UI and a Node.js
+      backend powered by yt-dlp and ffmpeg.
+  icon: https://cdn-icons-png.flaticon.com/512/2135/2135588.png
+  port_map: "80"
+  index: /
